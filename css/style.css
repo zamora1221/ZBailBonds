@@ -146,7 +146,7 @@ h1.headline{ font-size:clamp(2.4rem, 5.5vw, 4rem); font-weight:600; line-height:
 form .actions{margin-top:8px; display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
 .form-note{ background:var(--paper-dim); border:1px dashed var(--brass); padding:14px 18px; font-size:0.85rem; color:#5c5648; border-radius:2px; margin-bottom:28px; }
 .form-note code{background:rgba(35,35,35,0.06); padding:1px 5px; border-radius:2px; font-family:'IBM Plex Mono',monospace;}
-.jotform-embed{ position:relative; background:#fff; border:1px solid rgba(15,29,46,0.10); border-top:3px solid var(--brass); border-radius:4px; box-shadow:0 12px 32px rgba(15,29,46,0.10); padding:28px 20px 20px; overflow:hidden; }
+.jotform-embed{ position:relative; background:#fff; border:1px solid rgba(15,29,46,0.10); border-top:3px solid var(--brass); border-radius:4px; box-shadow:0 12px 32px rgba(15,29,46,0.10); padding:28px 20px 20px; overflow-x:auto; overflow-y:visible; }
 .jotform-embed::before{ content:"Secure form \00b7 Z Bail Bonds"; display:block; font-family:'IBM Plex Mono',monospace; font-size:0.68rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--brass); margin:0 4px 16px; padding-bottom:12px; border-bottom:1px solid rgba(15,29,46,0.10); }
 .jotform-embed iframe{ width:100% !important; max-width:100%; border:0 !important; display:block; background:transparent; }
 @media (max-width:560px){ .jotform-embed{ padding:22px 8px 12px; } }
@@ -216,3 +216,10 @@ footer .brand-name{color:var(--paper);}
 .legal-meta{font-family:'IBM Plex Mono',monospace; font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--brass); margin:0 0 8px;}
 .foot-bottom span a{text-decoration:none;}
 .foot-bottom span a:hover{color:var(--brass-light);}
+
+/* ---------- WIDER FORM PAGES (forms were small / clipped on the right) ---------- */
+.section.form-wide{max-width:1120px !important; margin-left:auto !important; margin-right:auto !important;}
+.section.form-wide .jotform-embed{width:100%; box-sizing:border-box; padding-left:clamp(8px,2vw,28px); padding-right:clamp(8px,2vw,28px);}
+.jotform-embed iframe{min-width:100% !important; width:100% !important;}
+.jotform-embed iframe[title]{min-height:820px;}
+@media (max-width:640px){ .section.form-wide{padding-left:12px; padding-right:12px;} }
