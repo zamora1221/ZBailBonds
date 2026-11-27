@@ -223,3 +223,16 @@ footer .brand-name{color:var(--paper);}
 .jotform-embed iframe{min-width:100% !important; width:100% !important;}
 .jotform-embed iframe[title]{min-height:820px;}
 @media (max-width:640px){ .section.form-wide{padding-left:12px; padding-right:12px;} }
+
+/* ---------- Mobile full-screen signing ---------- */
+.sign-open{display:none; width:100%; justify-content:center; margin-bottom:14px;}
+.sign-bar{display:none;}
+@media (max-width:820px){
+  .sign-open{display:inline-flex;}
+  .jotform-embed.sign-full{position:fixed !important; inset:0; z-index:10000; margin:0 !important; padding:0 !important; border:0; border-radius:0; box-shadow:none; overflow:hidden; background:#fff; width:100% !important;}
+  .jotform-embed.sign-full::before{display:none;}
+  .jotform-embed.sign-full .sign-bar{display:flex; align-items:center; justify-content:space-between; height:52px; padding:0 14px; background:var(--ink,#0F1D2E); color:#fff; font-weight:600;}
+  .jotform-embed.sign-full .sign-close{background:var(--brass,#B08D57); color:var(--ink,#0F1D2E); border:0; padding:9px 16px; font-weight:700; border-radius:2px; font-size:.9rem;}
+  .jotform-embed.sign-full iframe{min-height:0 !important;}
+  body.sign-lock{overflow:hidden;}
+}
