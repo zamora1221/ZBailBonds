@@ -1,1 +1,52 @@
-
+/* Start-my-bond wizard */
+.wiz-section{padding-top:48px;}
+.jailclock{display:flex; align-items:center; gap:12px; background:var(--ink); color:var(--paper); border-left:4px solid var(--brass); padding:14px 18px; margin-bottom:28px; font-size:.95rem; border-radius:2px;}
+.jailclock .dot{width:10px; height:10px; border-radius:50%; background:#4caf7d; box-shadow:0 0 0 0 rgba(76,175,125,.6); animation:pulse 2s infinite; flex:none;}
+.jailclock.late .dot{background:var(--brass); animation:none;}
+.jailclock strong{color:var(--brass-light);}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(76,175,125,0);}100%{box-shadow:0 0 0 0 rgba(76,175,125,0);}}
+.wiz{background:#fff; border:1px solid var(--paper-dim); border-top:3px solid var(--brass); box-shadow:0 14px 40px rgba(15,29,46,.10); padding:34px 34px 28px;}
+.wiz-progress{height:4px; background:var(--paper-dim); margin-bottom:12px; border-radius:2px; overflow:hidden;}
+.wiz-bar{height:100%; width:25%; background:var(--brass); transition:width .35s ease;}
+.wiz-steps{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--steel); margin-bottom:22px;}
+.wiz h2{font-size:1.6rem; margin-bottom:20px;}
+.wiz-pane{animation:wizin .3s ease;}
+@keyframes wizin{from{opacity:0; transform:translateX(14px);}to{opacity:1; transform:none;}}
+.choice{display:flex; flex-wrap:wrap; gap:10px;}
+.choice button{font:inherit; font-size:.92rem; padding:12px 18px; background:var(--paper); border:1px solid var(--paper-dim); border-radius:2px; cursor:pointer; color:var(--ink); transition:all .15s;}
+.choice button:hover{border-color:var(--brass);}
+.choice button.on{background:var(--ink); color:var(--paper); border-color:var(--ink); box-shadow:inset 0 -3px 0 var(--brass);}
+.wiz-err{color:#a3281f; font-size:.88rem; min-height:1.2em; margin-top:14px;}
+.wiz-nav{display:flex; justify-content:space-between; gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid var(--paper-dim);}
+.btn-ghost.dark{color:var(--ink); border-color:rgba(15,29,46,.3);}
+.btn-ghost.dark:hover{color:var(--steel); border-color:var(--brass);}
+.ticket{background:var(--paper); border:1px dashed var(--brass); padding:26px; position:relative; margin-bottom:22px;}
+.ticket::before,.ticket::after{content:""; position:absolute; top:50%; width:18px; height:18px; background:#fff; border-radius:50%; border:1px solid var(--paper-dim);}
+.ticket::before{left:-10px;} .ticket::after{right:-10px;}
+.ticket .t-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--paper-dim); padding-bottom:12px; margin-bottom:14px;}
+.ticket .t-head b{font-family:'Fraunces',serif; font-size:1.3rem;}
+.ticket .t-id{font-family:'IBM Plex Mono',monospace; font-size:.8rem; color:var(--brass);}
+.ticket dl{display:grid; grid-template-columns:150px 1fr; gap:8px 14px; font-size:.95rem;}
+.ticket dt{font-family:'IBM Plex Mono',monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--steel); padding-top:3px;}
+.ticket dd{margin:0;}
+.ticket-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:12px;}
+.next-h{margin:28px 0 14px; font-size:1.2rem;}
+.checklist{list-style:none; padding:0; margin:0; display:grid; gap:10px;}
+.checklist li{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; background:var(--paper); border:1px solid var(--paper-dim); cursor:pointer; transition:background .15s;}
+.checklist li .box{width:20px; height:20px; border:2px solid var(--steel); flex:none; margin-top:2px; display:grid; place-items:center; font-size:.8rem; color:var(--ink);}
+.checklist li.done{background:#eef3ea; text-decoration:line-through; color:#6b6b62;}
+.checklist li.done .box{background:var(--brass); border-color:var(--brass);}
+.checklist small{display:block; color:#7a7367; text-decoration:none;}
+.next-links{display:flex; flex-wrap:wrap; gap:18px; margin-top:22px; font-weight:600;}
+.next-links a{color:var(--steel);}
+.wiz-alt{text-align:center; margin-top:26px; color:#5d584d;}
+.wiz-alt a{color:var(--steel); font-weight:600;}
+.nav-links a.start-link,nav .start-link{color:var(--brass-light) !important; font-weight:600;}
+@media (max-width:640px){
+  .wiz{padding:24px 18px 20px;}
+  .ticket dl{grid-template-columns:1fr; gap:2px;}
+  .ticket dt{padding-top:10px;}
+  .ticket-actions .btn,.wiz-nav .btn{width:100%; justify-content:center;}
+  .wiz-nav{flex-direction:column-reverse;}
+}
+@media (prefers-reduced-motion:reduce){.wiz-pane,.jailclock .dot{animation:none;}.wiz-bar{transition:none;}}
